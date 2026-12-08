@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order one, even orders, and prime orders have no proof obligation. The least permitted order is nine.",
+      "clause": "odd-composite-order",
+      "conclusion": "Every permitted n is subject to the sine divisibility assertion.",
+      "definitions": "Odd is oddness on ℕ. For n > 1, negated primality means that n factors into two integers greater than one.",
+      "dependencies": "Conjecture 4.6(i), p. 27. Mathlib supplies natural-number primality.",
+      "hypotheses": "The constraints 1 < n, Odd n, and ¬ Nat.Prime n are all imposed on the same order.",
+      "nonvacuity": "The order 9 satisfies all hypotheses, and higher odd prime powers are permitted.",
+      "quantifiers": "The implication holds for every natural number n, which represents every integer n > 1 in the source.",
+      "scope_and_credit": "Zhi-Wei Sun quantifies over all odd composite n in the original statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index maps to one and the last to m. At n = 9 the matrix is 4 × 4.",
+      "clause": "normalized-sine-permanent",
+      "conclusion": "The resulting real number is the s_n of equation (1.19). Permutation inversion sends ∏ k A(σ(k),k) to a row-indexed product ∏ j A(j,σ⁻¹(j)).",
+      "definitions": "Natural subtraction and division give m = (n−1)/2 exactly for the allowed n. Shifting each Fin m index by one gives precisely 1 through m. The real operations implement sin(2πjk/n) and the normalization 2^m/√n.",
+      "dependencies": "The source defines the permanent in Section 1, p. 1 and s_n in equation (1.19), p. 5. Mathlib supplies Matrix.permanent and the real trigonometric operations.",
+      "hypotheses": "The order is positive and odd, so the matrix size is a positive integer and both n and its square root are nonzero.",
+      "nonvacuity": "The example n = 9 in Remark 1.6 gives s_9 = 9.",
+      "quantifiers": "For each allowed n, both matrix indices range independently over the same m-element set.",
+      "scope_and_credit": "Sun defines this normalization and proves its integrality in Theorem 1.6(i).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero or negative integer witness is allowed by integer divisibility. No positivity of the permanent is assumed.",
+      "clause": "integer-divisibility",
+      "conclusion": "The normalized sine permanent is integral and its integer value is divisible by n.",
+      "definitions": "The cast from ℤ to ℝ relates the witness to the computed sine permanent. Integer divisibility by n amounts to equality to zero modulo n.",
+      "dependencies": "Equation (1.19) and Conjecture 4.6(i). The fixed TrureTuring theorem SunTrigonometricPermanents.result has the complete sine assertion in its first conjunct.",
+      "hypotheses": "The divisibility conclusion has exactly the odd-composite hypotheses on n. Theorem 1.6(i) establishes integrality under the weaker assumption of an odd integer n > 1.",
+      "nonvacuity": "At n = 9, the value 9 recorded by Sun is divisible by 9.",
+      "quantifiers": "For each allowed n there exists an integer S. The same S occurs in the real equality and the divisibility condition.",
+      "scope_and_credit": "Sun proves integrality and conjectures divisibility at all odd composite orders. The fixed TrureTuring theorem proves the full divisibility assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2113a73f4610d3fcaf552475daa88d54bd49df4f195394ab57e1167cfe9a4d73",
+  "repository": "lean4human/L4H-20261208-102101-2491-SunNormalizedSinePermanentDivisibility",
+  "reviewer_operation": "site-review-sQ_KFPQUr1ClAUuQeN0q9-f6UBqO8_IWYYkmXOUztrk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen bilingual text and Lean proposition express the same divisibility assertion as Sun’s Conjecture 4.6(i). The target covers exactly all odd composite orders n > 1, uses an m-by-m matrix for m = (n−1)/2 and entries sin(2πjk/n) for 1 ≤ j,k ≤ m, and multiplies the permanent by 2^m/√n. Permutation inversion gives equality between the row-indexed source permanent and the Mathlib convention. The real cast of the integer witness identifies s_n, and the divisibility condition is precisely s_n ≡ 0 modulo n. Theorem 1.6(i) provides integrality in the source. Conjecture 4.6(i) adds the divisibility conclusion.",
+  "source_digest": "5b50e86075271512265d2ae4d818d85d9e3b84c92474d0fa2cb54d24f71fd727",
+  "target_id": "proposition"
+}

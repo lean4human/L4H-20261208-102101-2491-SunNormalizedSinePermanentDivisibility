@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$n$ is an odd composite integer with $n>1$.",
+      "id": "odd-composite-order",
+      "lean_fragment": "∀ n : ℕ, 1 < n → Odd n → ¬ Nat.Prime n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s_n=\\frac{2^m}{\\sqrt n}\\operatorname{per}\\left[\\sin\\left(\\frac{2\\pi jk}{n}\\right)\\right]_{1\\le j,k\\le m}.",
+      "id": "normalized-sine-permanent",
+      "lean_fragment": "noncomputable def sunNormalizedSinePermanent (n : ℕ) : ℝ :=\n  let m := (n - 1) / 2\n  (2 : ℝ) ^ m / Real.sqrt n *\n    (Matrix.of fun j k : Fin m =>\n      Real.sin (2 * Real.pi * (j.val + 1 : ℝ) * (k.val + 1 : ℝ) / n)).permanent",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $s_n$ is an integer divisible by $n$. Equivalently, prove\n\n$$\n\\exists S\\in\\mathbb{Z},\\qquad s_n=S\\quad\\text{and}\\quad n\\mid S.\n$$",
+      "id": "integer-divisibility",
+      "lean_fragment": "∃ S : ℤ, sunNormalizedSinePermanent n = (S : ℝ) ∧ (n : ℤ) ∣ S",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-70dc0a1a772a5e84c84ee3ca5554adcfe6b3b4ff",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes Conjecture 4.6(i) with the normalization of equation (1.19) and an integer witness divisible by the order.",
+      "credit": "Zhi-Wei Sun, Arithmetic properties of some permanents, arXiv:2108.07723v7, Section 4, p. 27, Conjecture 4.6(i). The same divisibility assertion occurs as Conjecture 4.4(i) in arXiv:2108.07723v1 (17 August 2021) and as Conjecture 4.6(i) in v6 (20 September 2021). Sun dates it 18 January 2019 in those versions. The frozen v7 appeared on 6 June 2022. The first conjunct of TrureTuring’s SunTrigonometricPermanents.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1 proves this conjecture.",
+      "motivation": "Theorem 1.6(i) proves that the normalized sine permanent is integral at each odd order. Conjecture 4.6(i) asks whether every odd composite order divides that integer.",
+      "statement": "For each $n$ satisfying the assumptions below, define\n\n$$\ns_n=\\frac{2^m}{\\sqrt n}\\operatorname{per}\\left[\\sin\\left(\\frac{2\\pi jk}{n}\\right)\\right]_{1\\le j,k\\le m}.\n$$\n\nHere the permanent is the sum of products obtained by choosing one entry from each row and each column.\n\nProve that $s_n$ is an integer divisible by $n$. Equivalently, prove\n\n$$\n\\exists S\\in\\mathbb{Z},\\qquad s_n=S\\quad\\text{and}\\quad n\\mid S.\n$$",
+      "title": "Sun’s Conjecture 4.6(i) on Divisibility of Normalized Sine Permanents"
+    },
+    "zh": {
+      "contribution": "目标使用式 (1.19) 的归一化因子，要求存在与该积和式相等且能被阶数整除的整数。",
+      "credit": "原作者为孙智伟。此断言见于 2021 年 8 月 17 日公开的 arXiv:2108.07723v1 猜想 4.4(i)，以及 v6 的猜想 4.6(i)，作者在这两版均署日期为 2019 年 1 月 18 日。此处引用 2022 年 6 月 6 日的 v7。TrureTuring 提交 319003fd4fb142c40fd66dcc33ac1295944461b1 中 SunTrigonometricPermanents.result 的第一分量给出完整证明。",
+      "motivation": "定理 1.6(i) 证明奇数阶归一化正弦积和式取整数值。猜想 4.6(i) 进一步问每个奇合数阶是否都整除该值。",
+      "statement": "对每个满足下列假设的 $n$，定义\n\n$$\ns_n=\\frac{2^m}{\\sqrt n}\\operatorname{per}\\left[\\sin\\left(\\frac{2\\pi jk}{n}\\right)\\right]_{1\\le j,k\\le m}.\n$$\n\n这里的积和式是对每行、每列各取一个元素所得的所有乘积之和。\n\n证明 $s_n$ 是能被 $n$ 整除的整数。等价地，证明\n\n$$\n\\exists S\\in\\mathbb{Z},\\qquad s_n=S,\\qquad n\\mid S.\n$$",
+      "title": "孙智伟关于归一化正弦积和式整除性的猜想 4.6(i)"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-102101-2491-SunNormalizedSinePermanentDivisibility",
+  "review_scope": {
+    "boundary_cases": "The admissible range starts at n = 9. Odd squares such as n = 9 or n = 25 satisfy the hypotheses. No reciprocal-sine cases are part of 4.6(i).",
+    "correspondence": {
+      "conclusion": "The normalized sine permanent is represented by an integer divisible by n.",
+      "correspondence": "The index map j ↦ j.val + 1 bijects Fin m with the source interval. Inverting permutations equates the row-indexed source sum with the column-indexed Mathlib permanent. Equality in ℝ identifies the integer representative, and integer divisibility is the congruence with zero.",
+      "definitions": "For m = (n−1)/2, the matrix on indices 1 through m has entry sin(2πjk/n). Its permanent is multiplied by 2^m divided by the positive square root of n.",
+      "hypotheses": "The integer order n satisfies n > 1, is odd, and is composite. In this range, using a natural-number order with negated primality is equivalent.",
+      "reviewer": "site-review-sQ_KFPQUr1ClAUuQeN0q9-f6UBqO8_IWYYkmXOUztrk",
+      "scope": "All odd composite orders are included, including odd prime powers of exponent at least two. The prime sign assertions in 4.6(ii) and the tangent assertions in 4.7 are distinct.",
+      "source_statement": "Zhi-Wei Sun, Arithmetic properties of some permanents, arXiv:2108.07723v7, Section 4, p. 27, Conjecture 4.6(i). Section 1, p. 5, Theorem 1.6(i), equation (1.19), defines the normalized sine permanent and proves integrality at odd orders n > 1."
+    },
+    "dependencies": "The original definitions are from Section 1. Lean uses Mathlib real trigonometric functions, matrix permanents, and natural primality.",
+    "domains": "The order and matrix size are natural numbers with the original order assumptions. Entries and normalization are real. The witness and divisibility relation are integer-valued.",
+    "nonvacuity": "At n = 9, m = 4 and the source lists s_9 = 9 in Remark 1.6.",
+    "preparer": "site-publication-70dc0a1a772a5e84c84ee3ca5554adcfe6b3b4ff",
+    "reviewer": "site-review-sQ_KFPQUr1ClAUuQeN0q9-f6UBqO8_IWYYkmXOUztrk",
+    "source_sha256": "5b50e86075271512265d2ae4d818d85d9e3b84c92474d0fa2cb54d24f71fd727",
+    "target_digest": "7eb58d355d3dac85c5199b540c6fe40e6ff48e3b2e192ba9cb32dbc33c5ead06"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "arXiv:2108.07723v7, §4, p. 27, Conjecture 4.6(i). Definition and integrality: §1, p. 5, Theorem 1.6(i), equation (1.19).",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proved integrality in Theorem 1.6(i) and conjectured divisibility at odd composite orders in Conjecture 4.6(i). The first conjunct of TrureTuring’s SunTrigonometricPermanents.result proves both requirements uniformly at those orders.",
+    "revision": "70dc0a1a772a5e84c84ee3ca5554adcfe6b3b4ff",
+    "sha256": "5b50e86075271512265d2ae4d818d85d9e3b84c92474d0fa2cb54d24f71fd727"
+  },
+  "source_digest": "5b50e86075271512265d2ae4d818d85d9e3b84c92474d0fa2cb54d24f71fd727",
+  "sources": {
+    "README.md": {
+      "sha256": "5b50e86075271512265d2ae4d818d85d9e3b84c92474d0fa2cb54d24f71fd727"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.LinearAlgebra.Matrix.Permanent\n\n/-- The normalized sine permanent in Sun's equation (1.19). -/\nnoncomputable def sunNormalizedSinePermanent (n : ℕ) : ℝ :=\n  let m := (n - 1) / 2\n  (2 : ℝ) ^ m / Real.sqrt n *\n    (Matrix.of fun j k : Fin m =>\n      Real.sin (2 * Real.pi * (j.val + 1 : ℝ) * (k.val + 1 : ℝ) / n)).permanent\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n → Odd n → ¬ Nat.Prime n →\n    ∃ S : ℤ, sunNormalizedSinePermanent n = (S : ℝ) ∧ (n : ℤ) ∣ S\n",
+    "state": "preparing",
+    "target_digest": "7eb58d355d3dac85c5199b540c6fe40e6ff48e3b2e192ba9cb32dbc33c5ead06"
+  },
+  "target_id": "proposition"
+}
