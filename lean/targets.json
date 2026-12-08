@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-102101-2491-SunNormalizedSinePermanentDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $n$ satisfying the assumptions below, define\n\n$$\ns_n=\\frac{2^m}{\\sqrt n}\\operatorname{per}\\left[\\sin\\left(\\frac{2\\pi jk}{n}\\right)\\right]_{1\\le j,k\\le m}.\n$$\n\nHere the permanent is the sum of products obtained by choosing one entry from each row and each column.\n\nProve that $s_n$ is an integer divisible by $n$. Equivalently, prove\n\n$$\n\\exists S\\in\\mathbb{Z},\\qquad s_n=S\\quad\\text{and}\\quad n\\mid S.\n$$",
+          "title": "Sun’s Conjecture 4.6(i) on Divisibility of Normalized Sine Permanents",
+          "value": "The conjecture strengthens the integrality of a trigonometric permanent to divisibility by its order parameter n at every odd composite n, including odd prime powers."
+        },
+        "zh": {
+          "statement": "对每个满足下列假设的 $n$，定义\n\n$$\ns_n=\\frac{2^m}{\\sqrt n}\\operatorname{per}\\left[\\sin\\left(\\frac{2\\pi jk}{n}\\right)\\right]_{1\\le j,k\\le m}.\n$$\n\n这里的积和式是对每行、每列各取一个元素所得的所有乘积之和。\n\n证明 $s_n$ 是能被 $n$ 整除的整数。等价地，证明\n\n$$\n\\exists S\\in\\mathbb{Z},\\qquad s_n=S,\\qquad n\\mid S.\n$$",
+          "title": "孙智伟关于归一化正弦积和式整除性的猜想 4.6(i)",
+          "value": "该猜想把三角函数积和式的整值性加强为对参数 n 的整除性，涵盖所有奇合数 n，包括奇素数的幂。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "arXiv:2108.07723v7, §4, p. 27, Conjecture 4.6(i). Definition and integrality: §1, p. 5, Theorem 1.6(i), equation (1.19).",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun proved integrality in Theorem 1.6(i) and conjectured divisibility at odd composite orders in Conjecture 4.6(i). The first conjunct of TrureTuring’s SunTrigonometricPermanents.result proves both requirements uniformly at those orders.",
+        "revision": "70dc0a1a772a5e84c84ee3ca5554adcfe6b3b4ff",
+        "sha256": "5b50e86075271512265d2ae4d818d85d9e3b84c92474d0fa2cb54d24f71fd727"
+      },
+      "state": "preparing",
+      "target_digest": "7eb58d355d3dac85c5199b540c6fe40e6ff48e3b2e192ba9cb32dbc33c5ead06"
+    }
+  }
 }
