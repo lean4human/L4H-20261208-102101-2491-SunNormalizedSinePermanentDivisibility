@@ -24,6 +24,30 @@
           "value": "该猜想把三角函数积和式的整值性加强为对参数 n 的整除性，涵盖所有奇合数 n，包括奇素数的幂。"
         }
       },
+      "review": {
+        "boundary_cases": "The admissible range starts at n = 9. Odd squares such as n = 9 or n = 25 satisfy the hypotheses. No reciprocal-sine cases are part of 4.6(i).",
+        "correspondence": {
+          "conclusion": "The normalized sine permanent is represented by an integer divisible by n.",
+          "correspondence": "The index map j ↦ j.val + 1 bijects Fin m with the source interval. Inverting permutations equates the row-indexed source sum with the column-indexed Mathlib permanent. Equality in ℝ identifies the integer representative, and integer divisibility is the congruence with zero.",
+          "definitions": "For m = (n−1)/2, the matrix on indices 1 through m has entry sin(2πjk/n). Its permanent is multiplied by 2^m divided by the positive square root of n.",
+          "hypotheses": "The integer order n satisfies n > 1, is odd, and is composite. In this range, using a natural-number order with negated primality is equivalent.",
+          "reviewer": "site-review-sQ_KFPQUr1ClAUuQeN0q9-f6UBqO8_IWYYkmXOUztrk",
+          "scope": "All odd composite orders are included, including odd prime powers of exponent at least two. The prime sign assertions in 4.6(ii) and the tangent assertions in 4.7 are distinct.",
+          "source_statement": "Zhi-Wei Sun, Arithmetic properties of some permanents, arXiv:2108.07723v7, Section 4, p. 27, Conjecture 4.6(i). Section 1, p. 5, Theorem 1.6(i), equation (1.19), defines the normalized sine permanent and proves integrality at odd orders n > 1."
+        },
+        "dependencies": "The original definitions are from Section 1. Lean uses Mathlib real trigonometric functions, matrix permanents, and natural primality.",
+        "domains": "The order and matrix size are natural numbers with the original order assumptions. Entries and normalization are real. The witness and divisibility relation are integer-valued.",
+        "evidence": {
+          "audit_sha256": "c94db6ebf794b8ecfda4e868b5ee059cb941b02c957c98f03e568ba0943fb759",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2113a73f4610d3fcaf552475daa88d54bd49df4f195394ab57e1167cfe9a4d73"
+        },
+        "nonvacuity": "At n = 9, m = 4 and the source lists s_9 = 9 in Remark 1.6.",
+        "preparer": "site-publication-70dc0a1a772a5e84c84ee3ca5554adcfe6b3b4ff",
+        "reviewer": "site-review-sQ_KFPQUr1ClAUuQeN0q9-f6UBqO8_IWYYkmXOUztrk",
+        "source_sha256": "5b50e86075271512265d2ae4d818d85d9e3b84c92474d0fa2cb54d24f71fd727",
+        "target_digest": "7eb58d355d3dac85c5199b540c6fe40e6ff48e3b2e192ba9cb32dbc33c5ead06"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "70dc0a1a772a5e84c84ee3ca5554adcfe6b3b4ff",
         "sha256": "5b50e86075271512265d2ae4d818d85d9e3b84c92474d0fa2cb54d24f71fd727"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7eb58d355d3dac85c5199b540c6fe40e6ff48e3b2e192ba9cb32dbc33c5ead06"
     }
   }
